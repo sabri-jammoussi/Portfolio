@@ -23,7 +23,7 @@
     const btn = $("#theme-btn");
     const root = document.documentElement;
     const stored = localStorage.getItem("theme");
-    const initial = stored || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    const initial = stored || "dark"; // the photo background is designed for dark
     apply(initial);
 
     function apply(mode) {
@@ -146,24 +146,89 @@
     }));
   };
 
-  /* ---------- Cursor glow + hero parallax ---------- */
-  const pointerFx = () => {
-    if (prefersReduced || window.matchMedia("(pointer: coarse)").matches) return;
-    const glow = $("#cursor-glow");
-    const chips = $$(".hero-visual .chip");
-    let raf;
-    window.addEventListener("pointermove", (e) => {
-      if (glow) { glow.style.opacity = "1"; }
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        if (glow) { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; }
-        const cx = (e.clientX / window.innerWidth - 0.5);
-        const cy = (e.clientY / window.innerHeight - 0.5);
-        chips.forEach((chip, i) => {
-          const d = (i + 1) * 8;
-          chip.style.transform = `translate(${cx * d}px, ${cy * d}px)`;
-        });
-      });
+  /* ---------- Scroll-driven background (frame sequence on canvas) ---------- */
+  const scrollBackground = () => {
+    const canvas = $("#scroll-bg");
+    const ctx = canvas?.getContext("2d", { alpha: false });
+    if (!ctx) return;
+
+    const COUNT = 20;
+    const EASE_MS = 220; // time constant of the glide: higher = softer
+    const src = (i) => `assets/img/backgound_photo/ezgif-frame-${String(i + 1).padStart(3, "0")}.jpg`;
+    const frames = new Array(COUNT).fill(null);
+    let playhead = 0, raf = 0, last = 0;
+
+    // Rest on a whole frame, so a stopped page never shows a double exposure.
+    const target = () => {
+      if (prefersReduced) return 0;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const p = h > 0 ? Math.min(Math.max(window.scrollY / h, 0), 1) : 0;
+      return Math.round(p * (COUNT - 1));
+    };
+
+    // Closest frame already decoded, so scrolling early never flashes blank.
+    const nearest = (i) => {
+      for (let d = 0; d < COUNT; d++) {
+        if (frames[i - d]) return frames[i - d];
+        if (frames[i + d]) return frames[i + d];
+      }
+      return null;
+    };
+
+    const paint = (img, alpha) => {
+      const s = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+      const w = img.naturalWidth * s, h = img.naturalHeight * s;
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+    };
+
+    const draw = () => {
+      const i = Math.floor(playhead);
+      const mix = playhead - i;
+      const a = nearest(i);
+      if (!a) return;
+      paint(a, 1);
+      const b = mix > 0 && nearest(Math.min(i + 1, COUNT - 1));
+      if (b && b !== a) paint(b, mix * mix * (3 - 2 * mix));
+    };
+
+    const tick = (now) => {
+      const dt = Math.min(Math.max(now - last, 0), 64);
+      last = now;
+      const diff = target() - playhead;
+      playhead = Math.abs(diff) < 0.004 ? target() : playhead + diff * (1 - Math.exp(-dt / EASE_MS));
+      draw();
+      raf = playhead === target() ? 0 : requestAnimationFrame(tick);
+    };
+    const wake = () => {
+      if (raf) return;
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    };
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      draw();
+      wake();
+    };
+
+    const load = async (i) => {
+      const img = new Image();
+      img.src = src(i);
+      try { await img.decode(); } catch { return; }
+      frames[i] = img;
+      draw();
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+    load(0).then(() => {
+      if (prefersReduced) return;
+      for (let i = 1; i < COUNT; i++) load(i);
+      window.addEventListener("scroll", wake, { passive: true });
+      wake();
     });
   };
 
@@ -213,7 +278,7 @@
   /* ---------- Init ---------- */
   const init = () => {
     preloader(); theme(); nav(); mobileMenu(); reveal(); counters();
-    typed(); filters(); pointerFx(); contactForm(); scrollTop(); year();
+    typed(); filters(); scrollBackground(); contactForm(); scrollTop(); year();
   };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
 })();

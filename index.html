@@ -10,7 +10,7 @@
   <meta name="description" content="Portfolio de Sabri Jammoussi, développeur full-stack basé à Sfax (Tunisie). 2 ans d'expérience en Vue.js 3, ASP.NET Core et Flutter — applications web & mobiles performantes, sécurisées et testées.">
   <meta name="keywords" content="Sabri Jammoussi, développeur full-stack, Vue.js, ASP.NET Core, Flutter, .NET 9, Sfax, Tunisie, développeur web, développeur mobile, CQRS, Cypress">
   <meta name="author" content="Sabri Jammoussi">
-  <meta name="theme-color" content="#08090d">
+  <meta name="theme-color" content="#0b0306">
   <link rel="canonical" href="https://portfolio-sandy-eta-98.vercel.app/">
 
   <!-- Open Graph -->
@@ -18,17 +18,19 @@
   <meta property="og:title" content="Sabri Jammoussi — Développeur Full-Stack">
   <meta property="og:description" content="Développeur full-stack — Vue.js 3, ASP.NET Core & Flutter. Applications web & mobiles performantes.">
   <meta property="og:url" content="https://portfolio-sandy-eta-98.vercel.app/">
-  <meta property="og:image" content="https://portfolio-sandy-eta-98.vercel.app/assets/img/linkdin.png">
+  <meta property="og:image" content="https://portfolio-sandy-eta-98.vercel.app/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:locale" content="fr_FR">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sabri Jammoussi — Développeur Full-Stack">
   <meta name="twitter:description" content="Développeur full-stack — Vue.js 3, ASP.NET Core & Flutter.">
-  <meta name="twitter:image" content="https://portfolio-sandy-eta-98.vercel.app/assets/img/linkdin.png">
+  <meta name="twitter:image" content="https://portfolio-sandy-eta-98.vercel.app/assets/img/og-image.jpg">
 
   <!-- Icons & Fonts -->
-  <link rel="icon" href="assets/img/linkdin.png">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -65,10 +67,8 @@
 
   <!-- Background FX -->
   <div class="fx" aria-hidden="true">
-    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <canvas id="scroll-bg"></canvas>
   </div>
-  <div class="fx-grid" aria-hidden="true"></div>
-  <div id="cursor-glow" aria-hidden="true"></div>
   <div id="progress" aria-hidden="true"></div>
 
   <!-- ================= NAV ================= -->
@@ -132,16 +132,6 @@
             <a href="https://www.linkedin.com/in/jammoussi-sabri-488005286/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
             <a href="https://www.instagram.com/sabri_jammoussi/?hl=fr" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
             <a href="https://www.facebook.com/sabri.jammoussi.9/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-          </div>
-        </div>
-
-        <div class="hero-visual" data-reveal data-reveal-delay="2">
-          <div class="avatar-wrap">
-            <div class="avatar-ring" aria-hidden="true"></div>
-            <img class="avatar" src="assets/img/linkdin.png" alt="Portrait de Sabri Jammoussi" width="360" height="360">
-            <span class="chip c1"><i class="bi bi-window-stack"></i>Vue.js 3</span>
-            <span class="chip c2"><i class="bi bi-braces"></i>ASP.NET Core</span>
-            <span class="chip c3"><i class="bi bi-phone"></i>Flutter</span>
           </div>
         </div>
       </div>
@@ -448,7 +438,7 @@
           </div>
 
           <div class="edu-card" data-reveal data-reveal-delay="1">
-            <div class="thumb"><img src="assets/img/fac.jpg" alt="ISET Sfax"></div>
+            <div class="thumb logo"><img src="assets/img/iset-sfax.svg" alt="Logo ISET Sfax" style="object-fit:contain;padding:1.5rem;background:#fff"></div>
             <div class="edu-body">
               <div class="yr">2021 — 2024</div>
               <h3>Licence en Technologies d'Informatique</h3>
@@ -458,7 +448,7 @@
           </div>
 
           <div class="edu-card" data-reveal data-reveal-delay="2">
-            <div class="thumb"><img src="assets/img/bac.jpg" alt="Baccalauréat"></div>
+            <div class="thumb"><img src="assets/img/baccalaureat.jpg" alt="Diplôme du baccalauréat tunisien"></div>
             <div class="edu-body">
               <div class="yr">2017 — 2021</div>
               <h3>Baccalauréat Technique</h3>
