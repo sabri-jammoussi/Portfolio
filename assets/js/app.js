@@ -37,6 +37,66 @@
     });
   };
 
+  /* ---------- Language (French from the HTML, English from i18n.js, persisted) ---------- */
+  const language = () => {
+    const en = window.I18N_EN;
+    const buttons = $$(".lang-switch button");
+    if (!en || !buttons.length) return;
+    const root = document.documentElement;
+
+    // Every translatable spot, with its French read from the page once, before any change.
+    const spots = $$("[data-i18n]").map((el) => (
+      { key: el.dataset.i18n, fr: el.innerHTML, set: (v) => { el.innerHTML = v; } }));
+    $$("[data-i18n-attr]").forEach((el) => {
+      const [attr, key] = el.dataset.i18nAttr.split(":");
+      spots.push({ key, fr: el.getAttribute(attr), set: (v) => el.setAttribute(attr, v) });
+    });
+
+    const press = (lang) => buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.lang === lang)));
+    const apply = (lang) => {
+      root.lang = lang;
+      spots.forEach(({ key, fr, set }) => set(lang === "en" ? en[key] ?? fr : fr));
+      press(lang);
+    };
+
+    // Text in view fades out, is swapped while hidden, then rises back in from top to bottom.
+    const OUT_MS = 140, IN_MS = 420;
+    const inView = () => $$("[data-i18n], .typed").filter((el) => {
+      const r = el.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight;
+    });
+    let timer = 0, leaving = [];
+    const change = (lang) => {
+      press(lang);
+      clearTimeout(timer); // a quick second click replaces the first one
+      const swap = () => {
+        apply(lang);
+        typed(); // restart on the new job titles
+        leaving.forEach((a) => a.cancel());
+        leaving = [];
+      };
+      if (prefersReduced) { swap(); return; }
+      leaving.push(...inView().map((el) =>
+        el.animate({ opacity: 0 }, { duration: OUT_MS, easing: "ease-in", fill: "forwards" })));
+      timer = setTimeout(() => {
+        swap();
+        inView().forEach((el, i) => el.animate(
+          [{ offset: 0, opacity: 0, transform: "translateY(10px)" }],
+          { duration: IN_MS, delay: Math.min(i * 10, 160), easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" }));
+      }, OUT_MS);
+    };
+
+    const stored = localStorage.getItem("lang");
+    const browser = /^en\b/i.test(navigator.language) ? "en" : "fr";
+    const initial = stored === "fr" || stored === "en" ? stored : browser;
+    if (initial !== root.lang) apply(initial);
+
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      localStorage.setItem("lang", b.lang);
+      if (b.getAttribute("aria-pressed") === "false") change(b.lang);
+    }));
+  };
+
   /* ---------- Navbar: scrolled state + scroll progress + active link ---------- */
   const nav = () => {
     const navEl = $(".nav");
@@ -111,8 +171,10 @@
     els.forEach((el) => io.observe(el));
   };
 
-  /* ---------- Typing effect ---------- */
+  /* ---------- Typing effect (calling it again restarts it) ---------- */
+  let typedTimer = 0;
   const typed = () => {
+    clearTimeout(typedTimer);
     const el = $(".typed");
     if (!el) return;
     const words = (el.dataset.words || "").split("|").filter(Boolean);
@@ -122,28 +184,12 @@
     const tick = () => {
       const word = words[w];
       el.textContent = word.substring(0, c);
-      if (!deleting && c < word.length) { c++; setTimeout(tick, 90); }
-      else if (!deleting && c === word.length) { deleting = true; setTimeout(tick, 1600); }
-      else if (deleting && c > 0) { c--; setTimeout(tick, 45); }
-      else { deleting = false; w = (w + 1) % words.length; setTimeout(tick, 300); }
+      if (!deleting && c < word.length) { c++; typedTimer = setTimeout(tick, 90); }
+      else if (!deleting && c === word.length) { deleting = true; typedTimer = setTimeout(tick, 1600); }
+      else if (deleting && c > 0) { c--; typedTimer = setTimeout(tick, 45); }
+      else { deleting = false; w = (w + 1) % words.length; typedTimer = setTimeout(tick, 300); }
     };
     tick();
-  };
-
-  /* ---------- Project filters ---------- */
-  const filters = () => {
-    const btns = $$(".filters button");
-    const projects = $$(".project");
-    if (!btns.length) return;
-    btns.forEach((b) => b.addEventListener("click", () => {
-      btns.forEach((x) => x.classList.remove("active"));
-      b.classList.add("active");
-      const f = b.dataset.filter;
-      projects.forEach((p) => {
-        const show = f === "*" || (p.dataset.cat || "").split(" ").includes(f);
-        p.classList.toggle("hide", !show);
-      });
-    }));
   };
 
   /* ---------- Scroll-driven background (frame sequence on canvas) ---------- */
@@ -232,13 +278,17 @@
     });
   };
 
-  /* ---------- Contact form (client-side validation) ---------- */
+  /* ---------- Contact form (validation + /api/contact) ---------- */
   const contactForm = () => {
     const form = $(".contact-form");
     if (!form) return;
     const success = $(".form-success", form);
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
+    const error = $(".form-error", form);
+    const mailto = $(".form-mailto", form);
+    const button = $("button[type=submit]", form);
+    const show = (el) => [success, error].forEach((x) => x.classList.toggle("show", x === el));
+
+    const validate = () => {
       let ok = true;
       $$(".field", form).forEach((field) => {
         const input = $("input, textarea", field);
@@ -248,16 +298,39 @@
         field.classList.toggle("invalid", !valid);
         if (!valid) ok = false;
       });
-      if (!ok) return;
-      // No backend wired — surface success and open mail client as graceful fallback.
-      success?.classList.add("show");
-      const name = $("#cf-name")?.value || "";
-      const msg = $("#cf-message")?.value || "";
-      const subject = encodeURIComponent($("#cf-subject")?.value || "Contact portfolio");
-      const body = encodeURIComponent(`${msg}\n\n— ${name}`);
-      setTimeout(() => { window.location.href = `mailto:sabrijm123@gmail.com?subject=${subject}&body=${body}`; }, 600);
-      form.reset();
-      setTimeout(() => success?.classList.remove("show"), 6000);
+      return ok;
+    };
+
+    const send = async (data) => {
+      const res = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
+        signal: AbortSignal.timeout(15000),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) throw new Error(json.message || json.body?.message || `HTTP ${res.status}`);
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      show(null);
+      if (!validate()) return;
+      const data = Object.fromEntries(new FormData(form));
+      button.disabled = true;
+      try {
+        await send(data);
+        form.reset();
+        show(success);
+      } catch (err) {
+        // Keep what was typed and offer the same message through the visitor's own mail app.
+        console.error("Contact form:", err);
+        const body = `${data.message}\n\n— ${data.name} (${data.email})`;
+        mailto.href = `mailto:sabri.jammoussi.contact@gmail.com?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(body)}`;
+        show(error);
+      } finally {
+        button.disabled = false;
+      }
     });
     // clear invalid on input
     $$(".field input, .field textarea", form).forEach((i) =>
@@ -277,8 +350,8 @@
 
   /* ---------- Init ---------- */
   const init = () => {
-    preloader(); theme(); nav(); mobileMenu(); reveal(); counters();
-    typed(); filters(); scrollBackground(); contactForm(); scrollTop(); year();
+    preloader(); theme(); language(); nav(); mobileMenu(); reveal(); counters();
+    typed(); scrollBackground(); contactForm(); scrollTop(); year();
   };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
 })();

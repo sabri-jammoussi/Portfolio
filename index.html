@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Primary SEO -->
-  <title>Sabri Jammoussi — Développeur Full-Stack | Vue.js · ASP.NET Core · Flutter</title>
-  <meta name="description" content="Portfolio de Sabri Jammoussi, développeur full-stack basé à Sfax (Tunisie). 2 ans d'expérience en Vue.js 3, ASP.NET Core et Flutter — applications web & mobiles performantes, sécurisées et testées.">
+  <title data-i18n="meta.title">Sabri Jammoussi — Développeur Full-Stack | Vue.js · ASP.NET Core · Flutter</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Portfolio de Sabri Jammoussi, développeur full-stack basé à Sfax (Tunisie). 2 ans d'expérience en Vue.js 3, ASP.NET Core et Flutter — applications web & mobiles performantes, sécurisées et testées.">
   <meta name="keywords" content="Sabri Jammoussi, développeur full-stack, Vue.js, ASP.NET Core, Flutter, .NET 9, Sfax, Tunisie, développeur web, développeur mobile, CQRS, Cypress">
   <meta name="author" content="Sabri Jammoussi">
   <meta name="theme-color" content="#0b0306">
@@ -46,7 +46,7 @@
     "@type": "Person",
     "name": "Sabri Jammoussi",
     "jobTitle": "Développeur Full-Stack",
-    "email": "mailto:sabrijm123@gmail.com",
+    "email": "mailto:sabri.jammoussi.contact@gmail.com",
     "telephone": "+21623734344",
     "address": { "@type": "PostalAddress", "addressLocality": "Sfax", "addressCountry": "TN" },
     "url": "https://portfolio-sandy-eta-98.vercel.app/",
@@ -76,35 +76,39 @@
     <div class="container">
       <a href="#hero" class="brand"><span class="dot"></span>Sabri<span class="gradient-text">.J</span></a>
 
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#hero" class="active">Accueil</a>
-        <a href="#about">À propos</a>
-        <a href="#skills">Compétences</a>
-        <a href="#experience">Expérience</a>
-        <a href="#projects">Projets</a>
-        <a href="#education">Formation</a>
+      <nav class="nav-links" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
+        <a href="#hero" class="active" data-i18n="nav.home">Accueil</a>
+        <a href="#about" data-i18n="nav.about">À propos</a>
+        <a href="#skills" data-i18n="nav.skills">Compétences</a>
+        <a href="#experience" data-i18n="nav.experience">Expérience</a>
+        <a href="#projects" data-i18n="nav.projects">Projets</a>
+        <a href="#education" data-i18n="nav.education">Formation</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <button id="theme-btn" class="icon-btn" aria-label="Changer de thème"><i class="bi bi-sun"></i></button>
+        <div class="lang-switch" role="group" aria-label="Langue" data-i18n-attr="aria-label:nav.language">
+          <button type="button" lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+          <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <button id="theme-btn" class="icon-btn" aria-label="Changer de thème" data-i18n-attr="aria-label:nav.theme"><i class="bi bi-sun"></i></button>
         <a href="assets/cv/CV-Sabri-Jammoussi.pdf" class="btn btn-primary nav-desktop-only" download><i class="bi bi-download"></i>CV</a>
-        <button class="icon-btn nav-toggle" aria-label="Ouvrir le menu"><i class="bi bi-list"></i></button>
+        <button class="icon-btn nav-toggle" aria-label="Ouvrir le menu" data-i18n-attr="aria-label:nav.open"><i class="bi bi-list"></i></button>
       </div>
     </div>
   </header>
 
   <!-- Mobile menu -->
-  <div class="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu mobile">
-    <button class="mobile-close" aria-label="Fermer le menu"><i class="bi bi-x-lg"></i></button>
-    <a href="#hero">Accueil</a>
-    <a href="#about">À propos</a>
-    <a href="#skills">Compétences</a>
-    <a href="#experience">Expérience</a>
-    <a href="#projects">Projets</a>
-    <a href="#education">Formation</a>
+  <div class="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu mobile" data-i18n-attr="aria-label:nav.mobile">
+    <button class="mobile-close" aria-label="Fermer le menu" data-i18n-attr="aria-label:nav.close"><i class="bi bi-x-lg"></i></button>
+    <a href="#hero" data-i18n="nav.home">Accueil</a>
+    <a href="#about" data-i18n="nav.about">À propos</a>
+    <a href="#skills" data-i18n="nav.skills">Compétences</a>
+    <a href="#experience" data-i18n="nav.experience">Expérience</a>
+    <a href="#projects" data-i18n="nav.projects">Projets</a>
+    <a href="#education" data-i18n="nav.education">Formation</a>
     <a href="#contact">Contact</a>
-    <a href="assets/cv/CV-Sabri-Jammoussi.pdf" class="btn btn-primary" download><i class="bi bi-download"></i>Télécharger le CV</a>
+    <a href="assets/cv/CV-Sabri-Jammoussi.pdf" class="btn btn-primary" download><i class="bi bi-download"></i><span data-i18n="nav.cv">Télécharger le CV</span></a>
   </div>
 
   <main>
@@ -113,19 +117,19 @@
     <section id="hero" class="hero">
       <div class="container">
         <div class="hero-text">
-          <span class="hero-badge" data-reveal><span class="pulse"></span>Disponible pour de nouvelles opportunités</span>
-          <h1 data-reveal data-reveal-delay="1">Bonjour, je suis<br><span class="gradient-text">Sabri Jammoussi</span></h1>
+          <span class="hero-badge" data-reveal><span class="pulse"></span><span data-i18n="hero.badge">Disponible pour de nouvelles opportunités</span></span>
+          <h1 data-reveal data-reveal-delay="1" data-i18n="hero.title">Bonjour, je suis<br><span class="gradient-text">Sabri Jammoussi</span></h1>
           <div class="role" data-reveal data-reveal-delay="2">
-            <span class="typed" data-words="Développeur Full-Stack|Développeur Vue.js & .NET|Développeur Flutter|Ingénieur en informatique"></span><span class="cursor">|</span>
+            <span class="typed" data-i18n-attr="data-words:hero.roles" data-words="Développeur Full-Stack|Développeur Vue.js & .NET|Développeur Flutter|Ingénieur en informatique"></span><span class="cursor">|</span>
           </div>
-          <p class="lede" data-reveal data-reveal-delay="3">
+          <p class="lede" data-reveal data-reveal-delay="3" data-i18n="hero.lede">
             Je conçois et livre des applications web et mobiles performantes — de la conception d'API
             et la modélisation de bases de données jusqu'aux interfaces réactives, aux tests E2E et au
             déploiement mobile. Orienté qualité du code, sécurité applicative et impact mesurable.
           </p>
           <div class="hero-cta" data-reveal data-reveal-delay="4">
-            <a href="#contact" class="btn btn-primary"><i class="bi bi-send"></i>Me contacter</a>
-            <a href="#projects" class="btn btn-ghost"><i class="bi bi-collection"></i>Voir mes projets</a>
+            <a href="#contact" class="btn btn-primary"><i class="bi bi-send"></i><span data-i18n="hero.contact">Me contacter</span></a>
+            <a href="#projects" class="btn btn-ghost"><i class="bi bi-collection"></i><span data-i18n="hero.projects">Voir mes projets</span></a>
           </div>
           <div class="hero-social" data-reveal data-reveal-delay="5">
             <a href="https://github.com/sabriJammoussi" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
@@ -135,8 +139,8 @@
           </div>
         </div>
       </div>
-      <a href="#about" class="scroll-hint" aria-label="Défiler vers le bas">
-        <span class="mouse" aria-hidden="true"></span>Défiler
+      <a href="#about" class="scroll-hint" aria-label="Défiler vers le bas" data-i18n-attr="aria-label:hero.scrollLabel">
+        <span class="mouse" aria-hidden="true"></span><span data-i18n="hero.scroll">Défiler</span>
       </a>
     </section>
 
@@ -144,37 +148,37 @@
     <section id="about" class="section">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="eyebrow">À propos</span>
-          <h2>Un développeur orienté <span class="gradient-text">qualité & impact</span></h2>
+          <span class="eyebrow" data-i18n="nav.about">À propos</span>
+          <h2 data-i18n="about.title">Un développeur orienté <span class="gradient-text">qualité & impact</span></h2>
         </div>
 
         <div class="about-grid">
           <div class="about-card" data-reveal>
-            <p>
+            <p data-i18n="about.p1">
               Développeur full-stack avec 2 ans d'expérience, spécialisé en <strong>Vue.js&nbsp;3</strong> et
               <strong>ASP.NET Core</strong>. J'interviens sur l'ensemble du cycle de développement : conception
               d'API RESTful en architecture CQRS, modélisation de bases de données SQL Server, création
               d'interfaces réactives avec PrimeVue, tests E2E automatisés et déploiement d'applications mobiles Flutter.
             </p>
-            <p>
+            <p data-i18n="about.p2">
               Actuellement chez <strong>APBS Groupe</strong> à Sfax, je contribue à la plateforme RH xHR et à
               son application mobile, tout en renforçant la sécurité applicative et l'automatisation des flux de données.
             </p>
             <div class="info-list">
-              <div><div class="k">Nom</div><div class="v">Jammoussi Sabri</div></div>
-              <div><div class="k">Profil</div><div class="v">Full-Stack Developer</div></div>
-              <div><div class="k">Localisation</div><div class="v">Sfax, Tunisie</div></div>
-              <div><div class="k">Diplôme</div><div class="v">Ingénieur (en cours)</div></div>
-              <div><div class="k">Email</div><div class="v">sabrijm123@gmail.com</div></div>
-              <div><div class="k">Téléphone</div><div class="v">+216 23 734 344</div></div>
+              <div><div class="k" data-i18n="form.name">Nom</div><div class="v">Jammoussi Sabri</div></div>
+              <div><div class="k" data-i18n="about.profile">Profil</div><div class="v">Full-Stack Developer</div></div>
+              <div><div class="k" data-i18n="common.location">Localisation</div><div class="v" data-i18n="common.city">Sfax, Tunisie</div></div>
+              <div><div class="k" data-i18n="about.degree">Diplôme</div><div class="v" data-i18n="about.degreeValue">Ingénieur (en cours)</div></div>
+              <div><div class="k">Email</div><div class="v">sabri.jammoussi.contact@gmail.com</div></div>
+              <div><div class="k" data-i18n="common.phone">Téléphone</div><div class="v">+216 23 734 344</div></div>
             </div>
           </div>
 
           <div class="stats" data-reveal data-reveal-delay="1">
-            <div class="stat"><div class="num gradient-text" data-count="2">0</div><div class="label">Ans d'expérience</div></div>
-            <div class="stat"><div class="num gradient-text" data-count="10" data-suffix="+">0</div><div class="label">Modules frontend</div></div>
-            <div class="stat"><div class="num gradient-text" data-count="50" data-suffix="+">0</div><div class="label">Tests E2E écrits</div></div>
-            <div class="stat"><div class="num gradient-text" data-count="20" data-suffix="+">0</div><div class="label">Endpoints API</div></div>
+            <div class="stat"><div class="num gradient-text" data-count="2">0</div><div class="label" data-i18n="stats.years">Ans d'expérience</div></div>
+            <div class="stat"><div class="num gradient-text" data-count="10" data-suffix="+">0</div><div class="label" data-i18n="stats.modules">Modules frontend</div></div>
+            <div class="stat"><div class="num gradient-text" data-count="50" data-suffix="+">0</div><div class="label" data-i18n="stats.tests">Tests E2E écrits</div></div>
+            <div class="stat"><div class="num gradient-text" data-count="100" data-suffix="+">0</div><div class="label" data-i18n="stats.endpoints">Endpoints API</div></div>
           </div>
         </div>
       </div>
@@ -184,9 +188,9 @@
     <section id="skills" class="section">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="eyebrow">Compétences</span>
-          <h2>Ma <span class="gradient-text">stack technique</span></h2>
-          <p>Les technologies que j'utilise au quotidien pour livrer des produits robustes et maintenables.</p>
+          <span class="eyebrow" data-i18n="nav.skills">Compétences</span>
+          <h2 data-i18n="skills.title">Ma <span class="gradient-text">stack technique</span></h2>
+          <p data-i18n="skills.intro">Les technologies que j'utilise au quotidien pour livrer des produits robustes et maintenables.</p>
         </div>
 
         <div class="skills-grid">
@@ -207,27 +211,27 @@
           </div>
           <div class="skill-cat" data-reveal data-reveal-delay="3">
             <div class="cat-icon"><i class="bi bi-database"></i></div>
-            <h3>Bases de données</h3>
+            <h3 data-i18n="skills.databases">Bases de données</h3>
             <div class="tags"><span class="tag">SQL Server</span><span class="tag">PostgreSQL</span><span class="tag">SSMS</span></div>
           </div>
           <div class="skill-cat" data-reveal>
             <div class="cat-icon"><i class="bi bi-bug"></i></div>
-            <h3>Tests & Qualité</h3>
-            <div class="tags"><span class="tag">Cypress (E2E)</span><span class="tag">Revue de code</span><span class="tag">CI/CD</span></div>
+            <h3 data-i18n="skills.testing">Tests & Qualité</h3>
+            <div class="tags"><span class="tag">Cypress (E2E)</span><span class="tag" data-i18n="skills.codeReview">Revue de code</span><span class="tag">CI/CD</span></div>
           </div>
           <div class="skill-cat" data-reveal data-reveal-delay="1">
             <div class="cat-icon"><i class="bi bi-shield-lock"></i></div>
-            <h3>Sécurité</h3>
-            <div class="tags"><span class="tag">Autorisation</span><span class="tag">CORS</span><span class="tag">Chiffrement</span><span class="tag">Gestion de tokens</span></div>
+            <h3 data-i18n="skills.security">Sécurité</h3>
+            <div class="tags"><span class="tag" data-i18n="skills.authorization">Autorisation</span><span class="tag">CORS</span><span class="tag" data-i18n="skills.encryption">Chiffrement</span><span class="tag" data-i18n="skills.tokens">Gestion de tokens</span></div>
           </div>
           <div class="skill-cat" data-reveal data-reveal-delay="2">
             <div class="cat-icon"><i class="bi bi-tools"></i></div>
-            <h3>Outils</h3>
+            <h3 data-i18n="skills.tools">Outils</h3>
             <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Docker Compose</span><span class="tag">Swagger</span><span class="tag">Postman</span><span class="tag">Metabase</span></div>
           </div>
           <div class="skill-cat" data-reveal data-reveal-delay="3">
             <div class="cat-icon"><i class="bi bi-diagram-3"></i></div>
-            <h3>Méthodes</h3>
+            <h3 data-i18n="skills.methods">Méthodes</h3>
             <div class="tags"><span class="tag">Agile / Scrum</span><span class="tag">Node.js</span><span class="tag">Webhooks</span></div>
           </div>
         </div>
@@ -238,24 +242,26 @@
     <section id="experience" class="section">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="eyebrow">Parcours professionnel</span>
-          <h2>Mon <span class="gradient-text">expérience</span></h2>
+          <span class="eyebrow" data-i18n="exp.eyebrow">Parcours professionnel</span>
+          <h2 data-i18n="exp.title">Mon <span class="gradient-text">expérience</span></h2>
         </div>
 
         <div class="timeline">
           <div class="tl-item" data-reveal>
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-card">
-              <div class="tl-meta"><span class="tl-date">Août 2024 — Présent</span></div>
-              <h3>Développeur Full-Stack</h3>
-              <div class="tl-org">APBS Groupe · Sfax, Tunisie</div>
+              <div class="tl-meta"><span class="tl-date" data-i18n="exp.sage.date">Août 2024 — Présent</span></div>
+              <h3 data-i18n="exp.sage.title">Développeur Full-Stack — Intégration Sage</h3>
+              <div class="tl-org" data-i18n="exp.apbs">APBS Groupe · Sfax, Tunisie</div>
               <ul>
-                <li>Architecture et lancement de l'application mobile <strong>xHR (Flutter)</strong> iOS/Android — 3 modules RH : absences, planning, bulletins de paie.</li>
-                <li>Mise en place du framework de tests <strong>E2E Cypress</strong> sur BHub (50+ tests), portant la couverture des flux API à 80 %.</li>
-                <li>Intégration de webhooks et automatisation des flux inter-applications, réduisant la saisie manuelle de 60 %.</li>
-                <li>Renforcement de la sécurité (autorisation, CORS, chiffrement, whitelist/blacklist de tokens) — exposition aux vulnérabilités réduite de 40 %.</li>
-                <li>Plus de 10 modules frontend <strong>Vue.js 3 + PrimeVue</strong> et API RESTful <strong>ASP.NET Core 9 / EF Core / CQRS</strong> (20+ endpoints).</li>
-                <li>Animation des cérémonies Agile/Scrum et 100+ revues de code via pull requests GitHub.</li>
+                <li data-i18n="exp.sage.sync"><strong>Agent de synchronisation Sage 100 Paie</strong> : service Windows .NET relié à l'API xHR par SignalR — synchronisation bidirectionnelle des salariés et des données de structure, accès aux bulletins de paie PDF.</li>
+                <li data-i18n="exp.sage.clock"><strong>Agent de pointage</strong> : service Windows .NET compatible avec les terminaux <strong>ZKTeco</strong> et <strong>Hikvision</strong> — collecte des pointages sur le réseau du client, file locale SQLite qui les conserve en cas de coupure, envoi à xHR par SignalR.</li>
+                <li data-i18n="exp.sage.web"><strong>Plateforme web xHR</strong> (Vue 3 / PrimeVue, .NET 9) : modules de gestion des temps, recrutement, formation, évaluation, GPEC, congés et demandes administratives.</li>
+                <li data-i18n="exp.sage.mobile"><strong>Application mobile xHR</strong> (Flutter, iOS/Android) : 15 modules — pointage GPS, congés, validation, bulletins de paie, notifications temps réel — avec connexion par QR code, biométrie et accès selon le rôle.</li>
+                <li data-i18n="exp.sage.bhub"><strong>BHub</strong> : modules intégrés à Sage 100, webhooks et automatisation des flux comptables et RH ; framework de tests <strong>E2E Cypress</strong> mis en place de zéro (50+ tests).</li>
+                <li data-i18n="exp.sage.api">API RESTful <strong>ASP.NET Core 9 / EF Core / CQRS</strong> (100+ endpoints) et dashboards Metabase (5+ indicateurs RH).</li>
+                <li data-i18n="exp.sage.security">Renforcement de la sécurité : politiques d'autorisation, CORS, chiffrement, whitelist/blacklist de tokens.</li>
+                <li data-i18n="exp.sage.agile">Animation des cérémonies Agile/Scrum et 100+ revues de code via pull requests GitHub.</li>
               </ul>
             </div>
           </div>
@@ -263,13 +269,12 @@
           <div class="tl-item" data-reveal>
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-card">
-              <div class="tl-meta"><span class="tl-date">Août 2025</span></div>
-              <h3>Stagiaire — Stage d'Initiation IIT</h3>
-              <div class="tl-org">APBS Groupe · Sfax, Tunisie</div>
+              <div class="tl-meta"><span class="tl-date" data-i18n="exp.advanced.date">Juil 2026 — Août 2026</span></div>
+              <h3 data-i18n="exp.advanced.title">Stagiaire — Stage de Perfectionnement IIT</h3>
+              <div class="tl-org" data-i18n="exp.apbs">APBS Groupe · Sfax, Tunisie</div>
               <ul>
-                <li>Module de gestion des soldes de congés (xHR) : 3 types d'accumulation (aucune, mensuelle, annuelle) avec règles d'intégrité.</li>
-                <li>Import/export Excel avec validation automatisée — temps de traitement manuel réduit de 70 %.</li>
-                <li>Stack : Vue.js + PrimeVue, ASP.NET, SQL Server, Swagger.</li>
+                <li data-i18n="exp.advanced.scope">Stage de validation académique portant sur l'application mobile xHR, réalisé dans le cadre du poste de Développeur Full-Stack.</li>
+                <li data-i18n="exp.advanced.stack">Stack : Flutter 3, GetX, SignalR, SQLite.</li>
               </ul>
             </div>
           </div>
@@ -277,13 +282,13 @@
           <div class="tl-item" data-reveal>
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-card">
-              <div class="tl-meta"><span class="tl-date">Fév 2024 — Mai 2024</span></div>
-              <h3>Stagiaire — Projet de Fin d'Études</h3>
-              <div class="tl-org">APBS Groupe · Sfax, Tunisie</div>
+              <div class="tl-meta"><span class="tl-date" data-i18n="exp.intro.date">Juin 2025 — Août 2025</span></div>
+              <h3 data-i18n="exp.intro.title">Stagiaire — Stage d'Initiation IIT</h3>
+              <div class="tl-org" data-i18n="exp.apbs">APBS Groupe · Sfax, Tunisie</div>
               <ul>
-                <li>Application full-stack de gestion des contrats de licences logicielles (500+ enregistrements).</li>
-                <li>Backend <strong>.NET Core 8</strong> (REST), frontend responsive avec Nuxt.js.</li>
-                <li>Modélisation SQL Server et migrations EF Core pour un versionnement fluide.</li>
+                <li data-i18n="exp.intro.leave">Module de gestion des soldes de congés de la plateforme web xHR : 3 types d'accumulation (aucune, mensuelle, annuelle) avec règles d'intégrité.</li>
+                <li data-i18n="exp.intro.excel">Import/export Excel avec validation automatisée, réduisant le temps de traitement manuel.</li>
+                <li data-i18n="exp.intro.stack">Stack : Vue.js + PrimeVue, ASP.NET, SQL Server, Swagger.</li>
               </ul>
             </div>
           </div>
@@ -291,12 +296,13 @@
           <div class="tl-item" data-reveal>
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-card">
-              <div class="tl-meta"><span class="tl-date">Juin 2023 — Juil 2023</span></div>
-              <h3>Stagiaire — Solutions Sage</h3>
-              <div class="tl-org">APBS Groupe · Sfax, Tunisie</div>
+              <div class="tl-meta"><span class="tl-date" data-i18n="exp.final.date">Fév 2024 — Mai 2024</span></div>
+              <h3 data-i18n="exp.final.title">Stagiaire — Projet de Fin d'Études</h3>
+              <div class="tl-org" data-i18n="exp.apbs">APBS Groupe · Sfax, Tunisie</div>
               <ul>
-                <li>Développement de <strong>Caisse_Admin</strong>, application POS avec Vue.js 3 et Vuetify 3 (4 modules CRUD).</li>
-                <li>Flux d'authentification complet (sign-in/sign-up) et contrôle d'accès par rôle.</li>
+                <li data-i18n="exp.final.app">Application full-stack de gestion des contrats de licences logicielles (500+ enregistrements).</li>
+                <li data-i18n="exp.final.backend">Backend <strong>.NET Core 8</strong> (REST), frontend responsive avec Nuxt.js.</li>
+                <li data-i18n="exp.final.data">Modélisation SQL Server et migrations EF Core pour un versionnement fluide.</li>
               </ul>
             </div>
           </div>
@@ -304,12 +310,25 @@
           <div class="tl-item" data-reveal>
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-card">
-              <div class="tl-meta"><span class="tl-date">Jan 2022 — Fév 2022</span></div>
-              <h3>Stagiaire — Développement C#</h3>
-              <div class="tl-org">ID Software Solutions · Sfax, Tunisie</div>
+              <div class="tl-meta"><span class="tl-date" data-i18n="exp.pos.date">Juin 2023 — Juil 2023</span></div>
+              <h3 data-i18n="exp.pos.title">Stagiaire — Solutions Sage</h3>
+              <div class="tl-org" data-i18n="exp.apbs">APBS Groupe · Sfax, Tunisie</div>
               <ul>
-                <li>Programme de formation de 2 mois en développement d'applications C# dans un environnement Agile.</li>
-                <li>Réalisation d'une application desktop de gestion de bibliothèque.</li>
+                <li data-i18n="exp.pos.app">Développement de <strong>Caisse_Admin</strong>, application POS avec Vue.js 3 et Vuetify 3 (4 modules CRUD).</li>
+                <li data-i18n="exp.pos.auth">Flux d'authentification complet (sign-in/sign-up) et contrôle d'accès par rôle.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tl-item" data-reveal>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-card">
+              <div class="tl-meta"><span class="tl-date" data-i18n="exp.csharp.date">Jan 2022 — Fév 2022</span></div>
+              <h3 data-i18n="exp.csharp.title">Stagiaire — Développement C#</h3>
+              <div class="tl-org" data-i18n="exp.idSoftware">ID Software Solutions · Sfax, Tunisie</div>
+              <ul>
+                <li data-i18n="exp.csharp.training">Programme de formation de 2 mois en développement d'applications C# dans un environnement Agile.</li>
+                <li data-i18n="exp.csharp.app">Réalisation d'une application desktop de gestion de bibliothèque.</li>
               </ul>
             </div>
           </div>
@@ -321,97 +340,59 @@
     <section id="projects" class="section">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="eyebrow">Réalisations</span>
-          <h2>Projets <span class="gradient-text">sélectionnés</span></h2>
-          <p>Projets professionnels, académiques et personnels — du web au mobile, en full-stack.</p>
-        </div>
-
-        <div class="filters" data-reveal>
-          <button class="active" data-filter="*">Tous</button>
-          <button data-filter="pro">Professionnel</button>
-          <button data-filter="web">Web</button>
-          <button data-filter="mobile">Mobile</button>
-          <button data-filter="fullstack">Full-Stack</button>
+          <span class="eyebrow" data-i18n="projects.eyebrow">Réalisations</span>
+          <h2 data-i18n="projects.title">Projets <span class="gradient-text">sélectionnés</span></h2>
+          <p data-i18n="projects.intro">Applications web métier conçues et développées en contexte professionnel.</p>
         </div>
 
         <div class="projects-grid">
-          <article class="project" data-cat="pro mobile" data-reveal>
-            <div class="project-media logo"><img src="assets/img/flutter.png" alt="Application mobile xHR"></div>
+          <article class="project featured" data-reveal>
+            <div class="project-media logo"><img src="assets/img/xhr.svg" alt="Logo xHR" data-i18n-attr="alt:projects.xhr.alt"></div>
             <div class="project-body">
-              <h3>Application Mobile xHR</h3>
-              <p>App RH multiplateforme (iOS/Android) couvrant absences, planning et consultation des bulletins de paie.</p>
-              <div class="project-tags"><span>Flutter</span><span>Dart</span><span>REST API</span></div>
-              <div class="project-links"><span><i class="bi bi-briefcase"></i>Projet professionnel</span></div>
+              <h3 data-i18n="projects.xhr.title">Plateforme RH xHR</h3>
+              <p data-i18n="projects.xhr.text">Plateforme web RH intégrée à Sage 100 Paie : gestion des temps, recrutement, formation, évaluation, GPEC, congés et demandes administratives.</p>
+              <div class="project-tags"><span>Vue.js 3</span><span>PrimeVue</span><span>.NET 9</span><span>EF Core</span><span>SQL Server</span><span>PostgreSQL</span></div>
+              <div class="project-links"><span><i class="bi bi-briefcase"></i>APBS Groupe</span></div>
             </div>
           </article>
 
-          <article class="project" data-cat="mobile" data-reveal data-reveal-delay="1">
-            <div class="project-media"><img src="assets/img/metio.jpg" alt="Application métiers et CV interactif"></div>
+          <article class="project" data-reveal>
+            <div class="project-media logo"><img src="assets/img/bhub.png" alt="Logo BHub" data-i18n-attr="alt:projects.bhub.alt"></div>
             <div class="project-body">
-              <h3>CV Interactif & Métiers API</h3>
-              <p>Applications Flutter affichant des données métiers en temps réel via API et un CV interactif.</p>
-              <div class="project-tags"><span>Flutter</span><span>API REST</span></div>
-              <div class="project-links"><span><i class="bi bi-mortarboard"></i>Projet académique</span></div>
+              <h3 data-i18n="projects.bhub.title">Plateforme BHub</h3>
+              <p data-i18n="projects.bhub.text">Modules connectés à Sage 100 : synchronisation des flux comptables et RH, webhooks inter-applications et plus de 50 tests E2E automatisés.</p>
+              <div class="project-tags"><span>Sage 100</span><span>Webhooks</span><span>Cypress</span></div>
+              <div class="project-links"><span><i class="bi bi-briefcase"></i>APBS Groupe</span></div>
             </div>
           </article>
 
-          <article class="project" data-cat="web fullstack" data-reveal data-reveal-delay="2">
-            <div class="project-media"><img src="assets/img/voiture.png" alt="Gestion de showroom automobile"></div>
+          <article class="project" data-reveal data-reveal-delay="1">
+            <div class="project-media logo"><img src="assets/img/sofipeche.png" alt="Logo Sofipeche" data-i18n-attr="alt:projects.sofipeche.alt"></div>
             <div class="project-body">
-              <h3>Showroom Automobile</h3>
-              <p>Plateforme de gestion d'un showroom de voitures : back-end Node.js et front-end Next.js dynamique.</p>
-              <div class="project-tags"><span>Next.js</span><span>Node.js</span></div>
-              <div class="project-links"><span><i class="bi bi-mortarboard"></i>Projet académique</span></div>
+              <h3 data-i18n="projects.sofipeche.title">Sofipeche — Production & Finances</h3>
+              <p data-i18n="projects.sofipeche.text">Application web qui remplace le classeur Excel d'une entreprise de produits de la mer : production, stockage, finances, tableaux de bord, export Excel, circuit de validation et droits par rôle. Trilingue (FR/EN/AR) et installable (PWA).</p>
+              <div class="project-tags"><span>Vue.js 3</span><span>TypeScript</span><span>PrimeVue</span><span>Express</span><span>Prisma</span><span>PostgreSQL</span></div>
+              <div class="project-links"><span><i class="bi bi-briefcase"></i><span data-i18n="projects.client">Projet client</span></span></div>
             </div>
           </article>
 
-          <article class="project" data-cat="web fullstack" data-reveal>
-            <div class="project-media"><img src="assets/img/angular.png" alt="E-commerce électronique Angular"></div>
+          <article class="project" data-reveal>
+            <div class="project-media"><img src="assets/img/gestion-licences.svg" alt="Illustration de la liste des licences clients" data-i18n-attr="alt:projects.licenses.alt"></div>
             <div class="project-body">
-              <h3>E-commerce Électronique</h3>
-              <p>Boutique de produits électroniques : gestion utilisateurs et transactions (Node.js), UI réactive (Angular).</p>
-              <div class="project-tags"><span>Angular</span><span>Node.js</span></div>
-              <div class="project-links"><span><i class="bi bi-mortarboard"></i>Projet académique</span></div>
+              <h3 data-i18n="projects.licenses.title">Gestion des Licences</h3>
+              <p data-i18n="projects.licenses.text">Application web de gestion des licences clients : ASP.NET Core 8 (back), Vue.js/Nuxt (front), Vuetify.</p>
+              <div class="project-tags"><span>.NET 8</span><span>Vue.js</span><span>SQL Server</span></div>
+              <div class="project-links"><span><i class="bi bi-briefcase"></i>APBS Groupe</span><a href="https://github.com/sabri-jammoussi/Licence_webApp" target="_blank" rel="noopener"><i class="bi bi-github"></i>Code</a></div>
             </div>
           </article>
 
-          <article class="project" data-cat="web fullstack" data-reveal data-reveal-delay="1">
-            <div class="project-media grad"><i class="bi bi-bag-heart"></i></div>
-            <div class="project-body">
-              <h3>E-commerce Vêtements</h3>
-              <p>Site e-commerce full-stack avec Django : gestion des utilisateurs, produits et commandes.</p>
-              <div class="project-tags"><span>Django</span><span>Python</span></div>
-              <div class="project-links"><span><i class="bi bi-mortarboard"></i>Projet académique</span></div>
-            </div>
-          </article>
-
-          <article class="project" data-cat="web fullstack" data-reveal data-reveal-delay="2">
-            <div class="project-media grad"><i class="bi bi-shop"></i></div>
-            <div class="project-body">
-              <h3>E-commerce Spring Boot</h3>
-              <p>Application e-commerce : back-end Spring Boot (données, utilisateurs, transactions), front-end Angular.</p>
-              <div class="project-tags"><span>Spring Boot</span><span>Angular</span></div>
-              <div class="project-links"><span><i class="bi bi-mortarboard"></i>Projet académique</span></div>
-            </div>
-          </article>
-
-          <article class="project" data-cat="web" data-reveal>
-            <div class="project-media logo"><img src="assets/img/vue2.png" alt="Caisse Admin POS Vue.js"></div>
+          <article class="project" data-reveal data-reveal-delay="1">
+            <div class="project-media"><img src="assets/img/caisse-admin.svg" alt="Illustration de la liste des caisses et d'un terminal tactile" data-i18n-attr="alt:projects.pos.alt"></div>
             <div class="project-body">
               <h3>Caisse Admin (POS)</h3>
-              <p>Application de gestion de caisses tactiles avec Vue.js 3 et Vuetify 3 — 4 modules CRUD & accès par rôle.</p>
+              <p data-i18n="projects.pos.text">Application de gestion de caisses tactiles avec Vue.js 3 et Vuetify 3 — 4 modules CRUD & accès par rôle.</p>
               <div class="project-tags"><span>Vue.js 3</span><span>Vuetify</span></div>
-              <div class="project-links"><a href="https://github.com/sabri-jammoussi/caisse-admin-vue" target="_blank" rel="noopener"><i class="bi bi-github"></i>Code</a></div>
-            </div>
-          </article>
-
-          <article class="project" data-cat="fullstack web" data-reveal data-reveal-delay="1">
-            <div class="project-media logo"><img src="assets/img/aspnet.png" alt="Gestion des licences ASP.NET Core"></div>
-            <div class="project-body">
-              <h3>Gestion des Licences</h3>
-              <p>Application web de gestion des licences clients : ASP.NET Core 8 (back), Vue.js/Nuxt (front), Vuetify.</p>
-              <div class="project-tags"><span>.NET 8</span><span>Vue.js</span><span>SQL Server</span></div>
-              <div class="project-links"><a href="https://github.com/sabri-jammoussi/Licence_webApp" target="_blank" rel="noopener"><i class="bi bi-github"></i>Code</a></div>
+              <div class="project-links"><span><i class="bi bi-briefcase"></i>APBS Groupe</span><a href="https://github.com/sabri-jammoussi/caisse-admin-vue" target="_blank" rel="noopener"><i class="bi bi-github"></i>Code</a></div>
             </div>
           </article>
         </div>
@@ -422,58 +403,58 @@
     <section id="education" class="section">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="eyebrow">Formation & distinctions</span>
-          <h2>Mon <span class="gradient-text">parcours académique</span></h2>
+          <span class="eyebrow" data-i18n="edu.eyebrow">Formation & distinctions</span>
+          <h2 data-i18n="edu.title">Mon <span class="gradient-text">parcours académique</span></h2>
         </div>
 
         <div class="edu-grid">
           <div class="edu-card" data-reveal>
-            <div class="thumb logo"><img src="assets/img/IIT-Main-3.png" alt="Institut International de Technologie" style="object-fit:contain;padding:1.5rem;background:#fff"></div>
+            <div class="thumb logo"><img src="assets/img/IIT-Main-3.png" alt="Institut International de Technologie" data-i18n-attr="alt:edu.iit.alt" style="object-fit:contain;padding:1.5rem;background:#fff"></div>
             <div class="edu-body">
               <div class="yr">2024 — 2027</div>
-              <h3>Diplôme d'Ingénieur en Informatique</h3>
-              <div class="school">Institut International de Technologie (IIT), Sfax</div>
-              <p>Cursus d'ingénierie en cours — 2ᵉ année terminée.</p>
+              <h3 data-i18n="edu.iit.title">Diplôme d'Ingénieur en Informatique</h3>
+              <div class="school" data-i18n="edu.iit.school">Institut International de Technologie (IIT), Sfax</div>
+              <p data-i18n="edu.iit.text">Cursus d'ingénierie en cours — 2ᵉ année terminée.</p>
             </div>
           </div>
 
           <div class="edu-card" data-reveal data-reveal-delay="1">
-            <div class="thumb logo"><img src="assets/img/iset-sfax.svg" alt="Logo ISET Sfax" style="object-fit:contain;padding:1.5rem;background:#fff"></div>
+            <div class="thumb logo"><img src="assets/img/iset-sfax.svg" alt="Logo ISET Sfax" data-i18n-attr="alt:edu.iset.alt" style="object-fit:contain;padding:1.5rem;background:#fff"></div>
             <div class="edu-body">
               <div class="yr">2021 — 2024</div>
-              <h3>Licence en Technologies d'Informatique</h3>
-              <div class="school">ISET Sfax — Développement des Systèmes d'Information</div>
-              <span class="badge-mention">Mention Très Bien · 18/20</span>
+              <h3 data-i18n="edu.iset.title">Licence en Technologies d'Informatique</h3>
+              <div class="school" data-i18n="edu.iset.school">ISET Sfax — Développement des Systèmes d'Information</div>
+              <span class="badge-mention" data-i18n="edu.iset.grade">Mention Très Bien · 18/20</span>
             </div>
           </div>
 
           <div class="edu-card" data-reveal data-reveal-delay="2">
-            <div class="thumb"><img src="assets/img/baccalaureat.jpg" alt="Diplôme du baccalauréat tunisien"></div>
+            <div class="thumb"><img src="assets/img/baccalaureat.jpg" alt="Diplôme du baccalauréat tunisien" data-i18n-attr="alt:edu.bac.alt"></div>
             <div class="edu-body">
-              <div class="yr">2017 — 2021</div>
-              <h3>Baccalauréat Technique</h3>
-              <div class="school">Lycée Abou Kacem Chebbi, Sfax Teniour</div>
-              <p>Diplôme national d'accès à l'enseignement supérieur.</p>
+              <div class="yr">2021</div>
+              <h3 data-i18n="edu.bac.title">Baccalauréat Technique</h3>
+              <div class="school" data-i18n="edu.bac.school">Lycée Abou Kacem Chebbi, Sfax Teniour</div>
+              <p data-i18n="edu.bac.text">Diplôme national d'accès à l'enseignement supérieur.</p>
             </div>
           </div>
 
           <div class="edu-card" data-reveal>
-            <div class="thumb"><img src="assets/img/greenLab.jpg" alt="Hackathon GreenLab"></div>
+            <div class="thumb"><img src="assets/img/greenLab.jpg" alt="Hackathon GreenLab" data-i18n-attr="alt:edu.hackathon.title"></div>
             <div class="edu-body">
-              <div class="yr">Mai 2023</div>
-              <h3>Hackathon GreenLab</h3>
-              <div class="school">ISET Sfax · Club MTC — 24h</div>
-              <p>Challenge d'innovation en équipe : idéation et prototypage d'une solution durable.</p>
+              <div class="yr" data-i18n="edu.hackathon.date">Mai 2023</div>
+              <h3 data-i18n="edu.hackathon.title">Hackathon GreenLab</h3>
+              <div class="school" data-i18n="edu.hackathon.school">ISET Sfax · Club MTC — 24h</div>
+              <p data-i18n="edu.hackathon.text">Challenge d'innovation en équipe : idéation et prototypage d'une solution durable.</p>
             </div>
           </div>
 
           <div class="edu-card" data-reveal data-reveal-delay="1">
-            <div class="thumb"><img src="assets/img/certifJS.jpg" alt="Certification JavaScript"></div>
+            <div class="thumb"><img src="assets/img/certifJS.jpg" alt="Certification JavaScript" data-i18n-attr="alt:edu.js.title"></div>
             <div class="edu-body">
               <div class="yr">Certification</div>
-              <h3>Certification JavaScript</h3>
-              <div class="school">Workshop MTC — ISET Sfax</div>
-              <p>Certification obtenue à l'issue d'un workshop dédié à JavaScript.</p>
+              <h3 data-i18n="edu.js.title">Certification JavaScript</h3>
+              <div class="school" data-i18n="edu.js.school">Workshop MTC — ISET Sfax</div>
+              <p data-i18n="edu.js.text">Certification obtenue à l'issue d'un workshop dédié à JavaScript.</p>
             </div>
           </div>
         </div>
@@ -484,23 +465,23 @@
     <section id="passions" class="section">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="eyebrow">En dehors du code</span>
-          <h2>Mes <span class="gradient-text">passions</span></h2>
+          <span class="eyebrow" data-i18n="passions.eyebrow">En dehors du code</span>
+          <h2 data-i18n="passions.title">Mes <span class="gradient-text">passions</span></h2>
         </div>
 
         <div class="passion-grid">
           <div class="passion" data-reveal>
-            <video src="assets/img/camp.mp4" muted loop playsinline controls preload="metadata" aria-label="Vidéo de camping"></video>
+            <video src="assets/img/camp.mp4" muted loop playsinline controls preload="metadata" aria-label="Vidéo de camping" data-i18n-attr="aria-label:passions.camping.label"></video>
             <div class="p-info">
               <h3><i class="bi bi-tree"></i>Camping</h3>
-              <p>Me reconnecter avec la nature loin du tumulte quotidien — le calme des forêts, les nuits étoilées et l'esprit d'aventure.</p>
+              <p data-i18n="passions.camping.text">Me reconnecter avec la nature loin du tumulte quotidien — le calme des forêts, les nuits étoilées et l'esprit d'aventure.</p>
             </div>
           </div>
           <div class="passion" data-reveal data-reveal-delay="1">
-            <video src="assets/img/paddel.mp4" muted loop playsinline controls preload="metadata" aria-label="Vidéo de padel"></video>
+            <video src="assets/img/paddel.mp4" muted loop playsinline controls preload="metadata" aria-label="Vidéo de padel" data-i18n-attr="aria-label:passions.padel.label"></video>
             <div class="p-info">
               <h3><i class="bi bi-trophy"></i>Padel</h3>
-              <p>Sport, stratégie et convivialité — chaque point est un défi de coordination, de rapidité et de précision entre partenaires.</p>
+              <p data-i18n="passions.padel.text">Sport, stratégie et convivialité — chaque point est un défi de coordination, de rapidité et de précision entre partenaires.</p>
             </div>
           </div>
         </div>
@@ -512,23 +493,23 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow">Contact</span>
-          <h2>Travaillons <span class="gradient-text">ensemble</span></h2>
-          <p>Une opportunité, un projet ou simplement envie d'échanger ? Écrivez-moi.</p>
+          <h2 data-i18n="contact.title">Travaillons <span class="gradient-text">ensemble</span></h2>
+          <p data-i18n="contact.intro">Une opportunité, un projet ou simplement envie d'échanger ? Écrivez-moi.</p>
         </div>
 
         <div class="contact-grid">
           <div class="contact-cards" data-reveal>
             <a class="contact-item" href="https://www.google.com/maps/search/?api=1&query=Sfax,Tunisie" target="_blank" rel="noopener">
               <span class="ci-icon"><i class="bi bi-geo-alt"></i></span>
-              <span><span class="k">Localisation</span><br><span class="v">Sfax, Tunisie</span></span>
+              <span><span class="k" data-i18n="common.location">Localisation</span><br><span class="v" data-i18n="common.city">Sfax, Tunisie</span></span>
             </a>
             <a class="contact-item" href="tel:+21623734344">
               <span class="ci-icon"><i class="bi bi-telephone"></i></span>
-              <span><span class="k">Téléphone</span><br><span class="v">+216 23 734 344</span></span>
+              <span><span class="k" data-i18n="common.phone">Téléphone</span><br><span class="v">+216 23 734 344</span></span>
             </a>
-            <a class="contact-item" href="mailto:sabrijm123@gmail.com">
+            <a class="contact-item" href="mailto:sabri.jammoussi.contact@gmail.com">
               <span class="ci-icon"><i class="bi bi-envelope"></i></span>
-              <span><span class="k">Email</span><br><span class="v">sabrijm123@gmail.com</span></span>
+              <span><span class="k">Email</span><br><span class="v">sabri.jammoussi.contact<wbr>@gmail.com</span></span>
             </a>
             <a class="contact-item" href="https://www.linkedin.com/in/jammoussi-sabri-488005286/" target="_blank" rel="noopener">
               <span class="ci-icon"><i class="bi bi-linkedin"></i></span>
@@ -536,30 +517,35 @@
             </a>
           </div>
 
-          <form class="contact-form" data-reveal data-reveal-delay="1" novalidate>
+          <form class="contact-form" action="/api/contact" method="POST" data-reveal data-reveal-delay="1" novalidate>
+            <!-- Honeypot: only bots tick it -->
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
             <div class="field">
-              <label for="cf-name">Nom</label>
-              <input type="text" id="cf-name" name="name" placeholder="Votre nom" required>
-              <span class="err">Merci d'indiquer votre nom.</span>
+              <label for="cf-name" data-i18n="form.name">Nom</label>
+              <input type="text" id="cf-name" name="name" maxlength="100" placeholder="Votre nom" data-i18n-attr="placeholder:form.namePlaceholder" required>
+              <span class="err" data-i18n="form.nameError">Merci d'indiquer votre nom.</span>
             </div>
             <div class="field">
               <label for="cf-email">Email</label>
-              <input type="email" id="cf-email" name="email" placeholder="vous@exemple.com" required>
-              <span class="err">Merci d'indiquer un email valide.</span>
+              <input type="email" id="cf-email" name="email" maxlength="254" placeholder="vous@exemple.com" data-i18n-attr="placeholder:form.emailPlaceholder" required>
+              <span class="err" data-i18n="form.emailError">Merci d'indiquer un email valide.</span>
             </div>
             <div class="field">
-              <label for="cf-subject">Sujet</label>
-              <input type="text" id="cf-subject" name="subject" placeholder="Objet de votre message" required>
-              <span class="err">Merci d'indiquer un sujet.</span>
+              <label for="cf-subject" data-i18n="form.subject">Sujet</label>
+              <input type="text" id="cf-subject" name="subject" maxlength="150" placeholder="Objet de votre message" data-i18n-attr="placeholder:form.subjectPlaceholder" required>
+              <span class="err" data-i18n="form.subjectError">Merci d'indiquer un sujet.</span>
             </div>
             <div class="field">
               <label for="cf-message">Message</label>
-              <textarea id="cf-message" name="message" placeholder="Votre message…" required></textarea>
-              <span class="err">Merci d'écrire un message.</span>
+              <textarea id="cf-message" name="message" maxlength="5000" placeholder="Votre message…" data-i18n-attr="placeholder:form.messagePlaceholder" required></textarea>
+              <span class="err" data-i18n="form.messageError">Merci d'écrire un message.</span>
             </div>
-            <button type="submit" class="btn btn-primary"><i class="bi bi-send"></i>Envoyer le message</button>
-            <p class="form-note">Le formulaire ouvrira votre client mail avec le message pré-rempli.</p>
-            <div class="form-success"><i class="bi bi-check-circle"></i>Merci ! Ouverture de votre client mail…</div>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-send"></i><span data-i18n="form.send">Envoyer le message</span></button>
+            <p class="form-note" data-i18n="form.note">Je vous réponds directement par email.</p>
+            <div aria-live="polite">
+              <div class="form-success"><i class="bi bi-check-circle"></i><span data-i18n="form.success">Merci ! Votre message a bien été envoyé.</span></div>
+              <div class="form-error"><i class="bi bi-exclamation-triangle"></i><span><span data-i18n="form.error">L'envoi n'a pas abouti. Votre message est conservé :</span> <a class="form-mailto" href="mailto:sabri.jammoussi.contact@gmail.com" data-i18n="form.errorLink">envoyez-le depuis votre messagerie</a>.</span></div>
+            </div>
           </form>
         </div>
       </div>
@@ -577,12 +563,13 @@
         <a href="https://www.instagram.com/sabri_jammoussi/?hl=fr" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
         <a href="https://www.facebook.com/sabri.jammoussi.9/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
       </div>
-      <p>© <span id="year">2026</span> Sabri Jammoussi — Conçu & développé avec passion à Sfax.</p>
+      <p>© <span id="year">2026</span> Sabri Jammoussi — <span data-i18n="footer.made">Conçu & développé avec passion à Sfax.</span></p>
     </div>
   </footer>
 
-  <button id="scroll-top" aria-label="Remonter en haut"><i class="bi bi-arrow-up"></i></button>
+  <button id="scroll-top" aria-label="Remonter en haut" data-i18n-attr="aria-label:footer.top"><i class="bi bi-arrow-up"></i></button>
 
+  <script src="assets/js/i18n.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </body>
 
