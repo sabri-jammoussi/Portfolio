@@ -348,7 +348,6 @@ button { font-family: inherit; cursor: pointer; }
 .edu-body .yr { font-size: 0.78rem; font-weight: 600; color: var(--accent); }
 .edu-body h3 { font-size: 1.1rem; margin: 0.3rem 0; }
 .edu-body .school { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.5rem; }
-.badge-mention { display: inline-block; margin-top: 0.4rem; font-size: 0.78rem; font-weight: 700; color: #22c55e; background: rgba(34,197,94,0.12); padding: 0.2rem 0.7rem; border-radius: 999px; }
 
 /* -----------------------------------------------------------------------
    15. Passions
