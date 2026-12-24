@@ -9,26 +9,26 @@
    ----------------------------------------------------------------------- */
 :root {
   /* Brand */
-  /* Sampled from the background frames: magenta rim light -> crimson -> red glow */
-  --accent: #ff4d63;
-  --accent-2: #d946a6;
-  --accent-3: #ff3b2f;
-  --gradient: linear-gradient(120deg, #c0269a, #e11d48 55%, #f0352b);
+  /* Amber on graphite: the background frames are neutral, so amber is the only colour */
+  --accent: #f5b454;
+  --accent-2: #ff9a4d;
+  --accent-3: #ffd08a;
+  --gradient: linear-gradient(120deg, #a34708, #b45309 55%, #b85a08);
 
   /* Dark theme (default) */
-  --bg: #0b0306;
-  --bg-soft: #13060b;
-  --surface: #1a0910;
-  --surface-2: #270e18;
-  --border: rgba(255, 214, 224, 0.10);
-  --border-strong: rgba(255, 214, 224, 0.18);
-  --text: #f8ecef;
-  --text-soft: #dcc5cc;
-  --muted: #b3959f;
+  --bg: #08090b;
+  --bg-soft: #0e1013;
+  --surface: #14171b;
+  --surface-2: #1d2127;
+  --border: rgba(232, 238, 246, 0.10);
+  --border-strong: rgba(232, 238, 246, 0.18);
+  --text: #f2f4f6;
+  --text-soft: #ced3d9;
+  --muted: #9aa2ab;
   --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.75);
   --shadow-sm: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
-  --glow: rgba(225, 29, 72, 0.35);
-  --gradient-text: linear-gradient(120deg, #f25cc4, #ff4d63 55%, #ff6b3d);
+  --glow: rgba(180, 95, 15, 0.35);
+  --gradient-text: linear-gradient(120deg, #ffd99a, #f5b454 55%, #ff9a4d);
 
   /* Type */
   --font-head: "Sora", system-ui, sans-serif;
@@ -50,21 +50,21 @@
 [data-theme="light"] :is(.about-card, .stat, .skill-cat, .tl-card, .project, .edu-card, .passion, .contact-item, .contact-form) {
   color: var(--text);
   background: color-mix(in srgb, var(--surface) 94%, transparent);
-  --accent: #b3123a;
-  --accent-2: #a21c7c;
-  --accent-3: #c81e1e;
-  --bg: #fdf5f7;
-  --bg-soft: #f9eaee;
+  --accent: #9a4a06;
+  --accent-2: #b45309;
+  --accent-3: #8a3f00;
+  --bg: #f7f7f8;
+  --bg-soft: #eeeff1;
   --surface: #ffffff;
-  --surface-2: #f8e9ee;
-  --border: rgba(60, 8, 24, 0.12);
-  --border-strong: rgba(60, 8, 24, 0.2);
-  --text: #21090f;
-  --text-soft: #4a2630;
-  --muted: #6e4551;
-  --shadow: 0 24px 60px -24px rgba(80, 10, 32, 0.3);
-  --shadow-sm: 0 10px 28px -16px rgba(80, 10, 32, 0.24);
-  --glow: rgba(225, 29, 72, 0.2);
+  --surface-2: #eef0f2;
+  --border: rgba(20, 24, 30, 0.12);
+  --border-strong: rgba(20, 24, 30, 0.2);
+  --text: #14171b;
+  --text-soft: #3b424b;
+  --muted: #5b636d;
+  --shadow: 0 24px 60px -24px rgba(20, 24, 30, 0.3);
+  --shadow-sm: 0 10px 28px -16px rgba(20, 24, 30, 0.24);
+  --glow: rgba(180, 95, 15, 0.2);
   --gradient-text: var(--gradient);
 }
 
@@ -149,12 +149,12 @@ button { font-family: inherit; cursor: pointer; }
 .fx canvas { display: block; width: 100%; height: 100%; }
 .fx::before, .fx::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 /* grade: multiply tints and dims the skin tones but leaves blacks and rim light intact */
-.fx::before { background: linear-gradient(100deg, #b07cc4 0%, #84566e 38%, #85505c 62%, #d8706c 100%); mix-blend-mode: multiply; }
-/* glow: purple from the lower left, red from the right */
+.fx::before { background: linear-gradient(100deg, #a3aab4 0%, #7b7674 38%, #7b7674 62%, #a9adb4 100%); mix-blend-mode: multiply; }
+/* glow: cool grey from the lower left, warm grey from the right */
 .fx::after {
   background:
-    radial-gradient(ellipse 55% 75% at 12% 92%, rgba(150, 45, 125, 0.42), transparent 72%),
-    radial-gradient(ellipse 50% 95% at 100% 60%, rgba(165, 22, 34, 0.42), transparent 74%);
+    radial-gradient(ellipse 55% 75% at 12% 92%, rgba(70, 78, 92, 0.42), transparent 72%),
+    radial-gradient(ellipse 50% 95% at 100% 60%, rgba(88, 80, 72, 0.42), transparent 74%);
 }
 
 /* -----------------------------------------------------------------------
@@ -318,7 +318,7 @@ button { font-family: inherit; cursor: pointer; }
 .project-media.grad { display: grid; place-items: center; background: var(--gradient); }
 .project-media.grad i { font-size: 3.4rem; color: #fff; opacity: 0.92; transition: transform 0.5s var(--ease); }
 .project:hover .project-media.grad i { transform: scale(1.12) rotate(-4deg); }
-.project-media .overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,3,6,0.85), transparent 60%); opacity: 0; transition: opacity 0.4s; display: flex; align-items: flex-end; padding: 1rem; }
+.project-media .overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,9,11,0.85), transparent 60%); opacity: 0; transition: opacity 0.4s; display: flex; align-items: flex-end; padding: 1rem; }
 .project:hover .project-media .overlay { opacity: 1; }
 .project-body { padding: 1.3rem; display: flex; flex-direction: column; flex: 1; }
 .project-body h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }

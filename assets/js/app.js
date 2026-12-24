@@ -200,7 +200,7 @@
 
     const COUNT = 20;
     const EASE_MS = 220; // time constant of the glide: higher = softer
-    const src = (i) => `assets/img/backgound_photo/ezgif-frame-${String(i + 1).padStart(3, "0")}.jpg`;
+    const src = (i) => `assets/img/background-graphite/ezgif-frame-${String(i + 1).padStart(3, "0")}.jpg`;
     const frames = new Array(COUNT).fill(null);
     let playhead = 0, raf = 0, last = 0;
 
