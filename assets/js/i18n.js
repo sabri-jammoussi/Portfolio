@@ -45,7 +45,7 @@ window.I18N_EN = {
   "about.p2": "Currently at <strong>APBS Groupe</strong> in Sfax, I contribute to the HR platform xHR and its mobile application, while strengthening application security and the automation of data flows.",
   "about.profile": "Profile",
   "about.degree": "Degree",
-  "about.degreeValue": "Engineering (in progress)",
+  "about.degreeValue": "Engineering",
   "stats.years": "Years of experience",
   "stats.modules": "Frontend modules",
   "stats.tests": "E2E tests written",
